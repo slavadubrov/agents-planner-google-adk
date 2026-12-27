@@ -1,5 +1,14 @@
 # Agents Planner
 
+![Design a team of agents for a task. Requirements, planning agents, design.](docs/workflow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+make test
+```
+
 The Agents Planner is a multi-agent system designed to help users plan and design AI agent workflows. It uses a sequential agent architecture to analyze tasks, design agents, create workflows, and generate comprehensive descriptions of the planned agent system.
 
 ## Overview
@@ -45,7 +54,7 @@ The Agents Planner consists of several specialized sub-agents that work together
    - Python 3.12 or higher
    - [uv](https://github.com/astral-sh/uv) package manager
 
-2. **Install dependencies** (requires Python >=3.13):
+2. **Install dependencies** (requires Python >=3.12):
 
    ```sh
    uv sync

@@ -12,6 +12,9 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
+dev = ["ruff", "pyrefly", "skylos", "pytest",
     "pre-commit>=4.2.0",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"
