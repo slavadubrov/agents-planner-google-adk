@@ -55,7 +55,6 @@ coverage.xml
 profile_default/
 ipython_config.py
 
-# pyenv
 # Environments
 .env
 .venv
@@ -108,11 +107,6 @@ config.local.yml
 *.db
 *.sqlite3
 
-# Ignore all files in the files directory
-*files*
-*db*
-*output*
-.doc
-
-# Ignore all data directories in the project
-**/data/
+# ADK sessions and the plan
+.adk/
+/docs/agent_system_description.md
