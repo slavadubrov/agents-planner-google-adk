@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="626" viewBox="0 0 840 626" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="adk-state-keys-title adk-state-keys-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="adk-state-keys-title">Each agent writes one document, the last one reads all three</title><desc id="adk-state-keys-desc">A table of four agents and four documents. The task analyzer reads the request, for example Plan agents that answer customer emails, and writes subtasks. The agent designer reads subtasks and writes agent_descriptions. The workflow designer reads agent_descriptions and writes workflow_pattern. The final description agent reads subtasks, agent_descriptions and workflow_pattern and saves the plan as docs/agent_system_description.md. The task analyzer may call google_search, the two designers may call load_web_page, the last agent calls save_plan.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="adk-state-keys-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="adk-state-keys-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="626" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">Each agent writes one document, the last one reads all three</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">The documents stay in the session state. Each prompt names the ones that the agent gets.</text>
+<rect x="252" y="104" width="124" height="104" rx="12" fill="#FDECF5" stroke="#59645E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="314" y="129" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">Task</text>
+<text x="314" y="147" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">analyzer</text>
+<text x="314" y="174" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">may call</text>
+<text x="314" y="193" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">google_search</text>
+<rect x="396" y="104" width="124" height="104" rx="12" fill="#FDECF5" stroke="#59645E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="458" y="129" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">Agent</text>
+<text x="458" y="147" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">designer</text>
+<text x="458" y="174" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">may call</text>
+<text x="458" y="193" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">load_web_page</text>
+<path d="M376 156H392" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#adk-state-keys-arrow-flow)"/>
+<rect x="540" y="104" width="124" height="104" rx="12" fill="#FDECF5" stroke="#59645E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="602" y="129" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">Workflow</text>
+<text x="602" y="147" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">designer</text>
+<text x="602" y="174" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">may call</text>
+<text x="602" y="193" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">load_web_page</text>
+<path d="M520 156H536" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#adk-state-keys-arrow-flow)"/>
+<rect x="684" y="104" width="124" height="104" rx="12" fill="#FDECF5" stroke="#59645E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="746" y="129" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">Final</text>
+<text x="746" y="147" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="middle">description</text>
+<text x="746" y="174" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">calls</text>
+<text x="746" y="193" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">save_plan</text>
+<path d="M664 156H680" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#adk-state-keys-arrow-flow)"/>
+<text x="32" y="244" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#17211B">your request</text>
+<text x="32" y="263" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">“Plan agents that answer</text><text x="32" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">customer emails”</text>
+<path d="M194 257H314" fill="none" stroke="#59645E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="279" y="240" width="70" height="34" rx="7" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="314" y="261.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">reads</text>
+<path d="M32 292h776" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="314" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#0B6B45">subtasks</text>
+<text x="32" y="333" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">main task, research findings,</text><text x="32" y="350" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">subtasks, dependencies</text>
+<path d="M314 327H746" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="279" y="310" width="70" height="34" rx="7" fill="#17211B" stroke="#17211B" stroke-width="1.5"/>
+<text x="314" y="331.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F7F7F4" text-anchor="middle">writes</text>
+<rect x="423" y="310" width="70" height="34" rx="7" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="458" y="331.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">reads</text>
+<rect x="711" y="310" width="70" height="34" rx="7" fill="#FDECF5" stroke="#F2148E" stroke-width="2.5"/>
+<text x="746" y="331.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="middle">reads</text>
+<path d="M32 362h776" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="384" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#0B6B45">agent_descriptions</text>
+<text x="32" y="403" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">capabilities, tools and safety</text><text x="32" y="420" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">rules of every agent</text>
+<path d="M458 397H746" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="423" y="380" width="70" height="34" rx="7" fill="#17211B" stroke="#17211B" stroke-width="1.5"/>
+<text x="458" y="401.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F7F7F4" text-anchor="middle">writes</text>
+<rect x="567" y="380" width="70" height="34" rx="7" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="602" y="401.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#17211B" text-anchor="middle">reads</text>
+<rect x="711" y="380" width="70" height="34" rx="7" fill="#FDECF5" stroke="#F2148E" stroke-width="2.5"/>
+<text x="746" y="401.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="middle">reads</text>
+<path d="M32 432h776" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="454" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#0B6B45">workflow_pattern</text>
+<text x="32" y="473" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">sequential, loop or parallel,</text><text x="32" y="490" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">with a Mermaid diagram</text>
+<path d="M602 467H746" fill="none" stroke="#0B6B45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="567" y="450" width="70" height="34" rx="7" fill="#17211B" stroke="#17211B" stroke-width="1.5"/>
+<text x="602" y="471.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#F7F7F4" text-anchor="middle">writes</text>
+<rect x="711" y="450" width="70" height="34" rx="7" fill="#FDECF5" stroke="#F2148E" stroke-width="2.5"/>
+<text x="746" y="471.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="middle">reads</text>
+<path d="M746 344V380" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M746 414V450" fill="none" stroke="#F2148E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M746 484V532" fill="none" stroke="#F2148E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#adk-state-keys-arrow-fail)"/>
+<path d="M508 536h286l14 14v48h-300Z" fill="#FFFFFF" stroke="#0B6B45" stroke-width="1.5" stroke-linejoin="round"/><path d="M794 536v14h14" fill="none" stroke="#0B6B45" stroke-width="1.5" stroke-linejoin="round"/><rect x="508" y="536" width="300" height="62" fill="none" stroke="none"/>
+<text x="522" y="562" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#0B6B45">docs/agent_system_description.md</text>
+<text x="522" y="583" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">tasks, agents, workflow, how to build it</text>
+<rect x="32" y="541" width="26" height="18" rx="5" fill="#FDECF5" stroke="#59645E" stroke-width="1.5" stroke-dasharray="5 4"/><text x="66" y="554.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">agent</text><path d="M125 550h28" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#adk-state-keys-arrow-flow)"/><text x="163" y="554.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">order set by code</text>
+<rect x="32" y="571" width="20" height="18" rx="5" fill="#17211B" stroke="#17211B" stroke-width="1.5"/><text x="60" y="584.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">its answer</text><rect x="156" y="571" width="20" height="18" rx="5" fill="#FFFFFF" stroke="#0B6B45" stroke-width="1.5"/><text x="184" y="584.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">session state or file</text>
+</svg>

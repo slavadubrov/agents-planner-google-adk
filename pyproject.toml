@@ -1,20 +1,45 @@
 [project]
 name = "agents-planner"
 version = "0.1.0"
-description = "A multi-agent system for planning and designing AI agent workflows using sequential agent architecture"
+description = "Four Gemini agents turn one request into a written plan for a multi-agent system"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "crewai-tools>=0.45.0",
-    "google-adk>=0.5.0",
-    "python-dotenv>=1.1.0",
-    "typer>=0.15.4",
+    # load_web_page from google-adk needs beautifulsoup4 and lxml.
+    "beautifulsoup4>=4.13",
+    # Below 3: SequentialAgent is deprecated and will be removed.
+    "google-adk>=2.17,<3",
+    "lxml>=6",
 ]
 
 [dependency-groups]
-dev = ["ruff", "pyrefly", "skylos", "pytest",
-    "pre-commit>=4.2.0",
+dev = [
+    "pyrefly",
+    "pytest",
+    "ruff",
+    "skylos",
 ]
 
 [tool.uv]
 exclude-newer = "7 days"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"] # prompts and messages
+
+[tool.skylos]
+# Local files that are not in Git.
+exclude = [".env", ".env.*", ".skylos", "agents_planner/.adk"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
