@@ -1,24 +1,75 @@
+"""Four agents in a fixed order write the plan of a multi-agent system.
+
+`output_key` saves the answer of an agent in the session state. A later prompt reads it
+through a placeholder with the same name, for example {subtasks} in prompts.py.
 """
-This is the main agent that orchestrates the planning process.
-"""
 
-import typer
-from google.adk.agents.sequential_agent import SequentialAgent
+import os
+from pathlib import Path
 
-from .sub_agents.agent_designer.agent import agent_designer_agent
-from .sub_agents.final_description.agent import final_description_agent
-from .sub_agents.task_analyzer.agent import task_analyzer_agent
-from .sub_agents.workflow_designer.agent import workflow_designer_agent
+from google.adk.agents import LlmAgent, SequentialAgent
+from google.adk.tools import google_search
+from google.adk.tools.load_web_page import load_web_page
 
-app = typer.Typer()
-planning_agents = SequentialAgent(
-    name="PlanningAgents",
-    sub_agents=[
-        task_analyzer_agent,
-        agent_designer_agent,
-        workflow_designer_agent,
-        final_description_agent,
-    ],
+from . import prompts
+
+# ADK loads .env before it imports this file.
+MODEL = os.environ.get("GOOGLE_GENAI_MODEL") or "gemini-3.8-flash"
+PLAN_FILE = Path("docs/agent_system_description.md")
+
+
+def save_plan(content: str) -> str:
+    """Save the plan. An older plan is replaced.
+
+    Args:
+        content: The complete plan in Markdown.
+    """
+    PLAN_FILE.parent.mkdir(exist_ok=True)
+    PLAN_FILE.write_text(content, encoding="utf-8")
+    return f"The plan is saved in {PLAN_FILE}"
+
+
+task_analyzer = LlmAgent(
+    name="TaskAnalyzerAgent",
+    description="Breaks the task down into subtasks.",
+    model=MODEL,
+    instruction=prompts.TASK_ANALYZER,
+    tools=[google_search],
+    output_key="subtasks",
 )
 
-root_agent = planning_agents
+# include_contents="none" leaves out the conversation so far, with all web pages that
+# earlier agents have read. The prompt names the documents that the agent needs.
+agent_designer = LlmAgent(
+    name="AgentDesignerAgent",
+    description="Designs an agent for each subtask.",
+    model=MODEL,
+    instruction=prompts.AGENT_DESIGNER,
+    include_contents="none",
+    tools=[load_web_page],
+    output_key="agent_descriptions",
+)
+
+workflow_designer = LlmAgent(
+    name="WorkflowDesignerAgent",
+    description="Selects the workflow pattern for the agents.",
+    model=MODEL,
+    instruction=prompts.WORKFLOW_DESIGNER,
+    include_contents="none",
+    tools=[load_web_page],
+    output_key="workflow_pattern",
+)
+
+final_description = LlmAgent(
+    name="FinalDescriptionAgent",
+    description="Writes the plan and saves it.",
+    model=MODEL,
+    instruction=prompts.FINAL_DESCRIPTION,
+    include_contents="none",
+    tools=[save_plan],
+)
+
+root_agent = SequentialAgent(
+    name="PlanningAgents",
+    sub_agents=[task_analyzer, agent_designer, workflow_designer, final_description],
+)
