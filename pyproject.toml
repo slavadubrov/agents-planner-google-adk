@@ -3,6 +3,7 @@ name = "agents-planner"
 version = "0.1.0"
 description = "Four Gemini agents turn one request into a written plan for a multi-agent system"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     # load_web_page from google-adk needs beautifulsoup4 and lxml.

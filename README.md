@@ -60,3 +60,5 @@ The answers cost $7.50 for 1M tokens. This is an estimate, not a measured run.
 
 `make help` lists all targets. `make check` runs Ruff, Pyrefly, Skylos and the tests. The tests start `adk run` with a
 local server that answers like Gemini, so they need no key. Python 3.12 or newer; the default is 3.14.
+
+License: [MIT](LICENSE).
